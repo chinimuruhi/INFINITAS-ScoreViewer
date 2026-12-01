@@ -194,10 +194,11 @@ const CsvLoaderPage = () => {
                 </FormControl>
                 <NoteGroup>
                   <Note>
-                    <LinkComponent url="https://p.eagate.573.jp/game/2dx/">beatmania IIDX公式サイト</LinkComponent>からダウンロードできるスコアデータCSVです。ダウンロードにはプレミアムコース登録が必要です。
+                    <LinkComponent url="https://p.eagate.573.jp/game/2dx/">AC版 beatmania IIDX公式サイト</LinkComponent>または<LinkComponent url="https://p.eagate.573.jp/game/infinitas/2/djdata/score_download.html">beatmania IIDX INFINITAS公式サイト</LinkComponent>からダウンロードできるスコアデータCSVです。
                   </Note>
+                  <Note>ダウンロードにはAC版はプレミアムコース登録、INFINITASはプレミアムパスが必要です。</Note>
                   <Note>文字コードはUTF-8 with BOMを想定しています。CSVを手動で修正する場合はご注意ください。</Note>
-                  <Note warning>統計の充実のため、公式サイトのCSVは各本家サイトにもスコアデータを登録することを推奨します。</Note>
+                  <Note warning>統計情報の充実のため、AC版のCSVは各本家サイト様にもスコアデータを登録することを推奨します。</Note>
                 </NoteGroup>
               </>
             )}

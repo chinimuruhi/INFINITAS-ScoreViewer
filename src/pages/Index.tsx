@@ -11,6 +11,7 @@ import LaunchRoundedIcon from '@mui/icons-material/LaunchRounded';
 import { Link as RouterLink } from 'react-router-dom';
 
 const updates: { date: string; text: string }[] = [
+  { date: '2026/12/1', text: 'INFINITASの公式CSVに対応' },
   { date: '2026/10/28', text: '譜面カテゴリフィルタの追加、デザインの変更・ダークモードの対応' },
   { date: '2026/10/8', text: 'BPIM2に対応' },
   { date: '2026/6/15', text: '主に表示に関する軽微な修正' },
@@ -67,7 +68,8 @@ const Index: React.FC = () => {
             <li><ItemLink href="https://github.com/olji/Reflux">Reflux TSV</ItemLink></li>
             <li><ItemLink href="https://github.com/dj-kata/inf_daken_counter_obsw">INFINITAS打鍵カウンタ CSV</ItemLink></li>
             <li><ItemLink href="https://github.com/kaktuswald/inf-notebook/wiki">INFINITASリザルト手帳 CSV</ItemLink></li>
-            <li><ItemLink href="https://p.eagate.573.jp/game/2dx/">KONAMI 公式スコアCSV</ItemLink></li>
+            <li><ItemLink href="https://p.eagate.573.jp/game/2dx/">AC版 公式スコアCSV</ItemLink></li>
+            <li><ItemLink href="https://p.eagate.573.jp/game/infinitas/2/djdata/score_download.html">INFINITAS 公式スコアCSV</ItemLink></li>
             <li>サイトでの手動入力</li>
           </Box>
           <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>

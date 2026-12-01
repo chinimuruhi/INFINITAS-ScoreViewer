@@ -71,6 +71,35 @@ export const replaceTitle: ReplaceEntry[] = [
     {
         from: 'Destiny Lovers',
         to: 'Destiny lovers'
+    },
+    // infinitas CSV
+    {
+        from: 'Anisakis -somatic mutation typeForza-',
+        to: 'Anisakis-somatic mutation type "Forza"-'
+    },
+    {
+        from: 'JOURNEY TO FANTASICA (IIDX LIMITED )',
+        to: 'JOURNEY TO "FANTASICA"(IIDX LIMITED)'
+    },
+    {
+        from: 'satellite020712 from CODED ARMS',
+        to: 'satellite020712 from "CODED ARMS"'
+    },
+    {
+        from: 'You\'ll say Now!',
+        to: 'You\'ll say "Now!"'
+    },
+    {
+        from: '水上の提督(Short mix from 幻想水滸伝V)',
+        to: '水上の提督(Short mix from "幻想水滸伝V")'
+    },
+    {
+        from: '黎明の情 ',
+        to: '黎明の情'
+    },
+    {
+        from: 'Metagame Matador ',
+        to: 'Metagame Matador'
     }
 ]
 
