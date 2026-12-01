@@ -26,7 +26,7 @@ import { Page, PageHeader } from '../components/Page';
 import SectionCard from '../components/SectionCard';
 import LampLabel from '../components/LampLabel';
 import { acInfDiffMap } from '../constants/titleConstrains';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { difficultyKey } from '../constants/difficultyConstrains';
 import { resolveVersionByIndex, calculateBpi } from '../utils/bpiUtils';
 import { calculateBpim2 } from '../utils/bpim2Utils';
@@ -415,7 +415,7 @@ const DiffPage = () => {
                         {/* Mobile */}
                         <TableRow sx={{ display: { xs: 'table-row', sm: 'none' } }} onClick={() => handleSelectSong(row.id, difficultyKey.indexOf(row.difficulty))}>
                           <TableCell colSpan={6} sx={{ py: 1.25 }}>
-                            <Typography variant="body2" fontWeight={700} noWrap>
+                            <Typography variant="body2" noWrap sx={{ fontWeight: 700 }}>
                               {row.title} [{row.difficulty}]{acInfDiffMap[Number(row.id)] ? ' (INFINITAS)' : ''} ☆{row.lv}{row.dpDiffValue > 0 ? ` (${row.dpDiffValue.toFixed(1)})` : (row.clearDiffLabel || row.hardDiffLabel) ? ` (${[row.clearDiffLabel, row.hardDiffLabel].filter(Boolean).join('/')})` : ''}
                             </Typography>
                             <Box sx={{ mt: 0.5, display: 'flex', alignItems: 'center', gap: 1, fontSize: 12 }}>
@@ -465,7 +465,7 @@ const DiffPage = () => {
                         {/* Mobile */}
                         <TableRow sx={{ display: { xs: 'table-row', sm: 'none' } }} onClick={() => handleSelectSong(row.id, difficultyKey.indexOf(row.difficulty))}>
                           <TableCell colSpan={6} sx={{ py: 1.25 }}>
-                            <Typography variant="body2" fontWeight={700} noWrap>
+                            <Typography variant="body2" noWrap sx={{ fontWeight: 700 }}>
                               {row.title} [{row.difficulty}]{acInfDiffMap[Number(row.id)] ? ' (INFINITAS)' : ''} ☆{row.lv}
                             </Typography>
                             <Box sx={{ mt: 0.5, display: 'flex', flexWrap: 'wrap', gap: 1.25, color: 'text.secondary', fontSize: 12 }}>
@@ -512,7 +512,7 @@ const DiffPage = () => {
                         {/* Mobile */}
                         <TableRow sx={{ display: { xs: 'table-row', sm: 'none' } }} onClick={() => handleSelectSong(row.id, difficultyKey.indexOf(row.difficulty))}>
                           <TableCell colSpan={5} sx={{ py: 1.25 }}>
-                            <Typography variant="body2" fontWeight={700} noWrap>
+                            <Typography variant="body2" noWrap sx={{ fontWeight: 700 }}>
                               {row.title} [{row.difficulty}]{acInfDiffMap[Number(row.id)] ? ' (INFINITAS)' : ''} ☆{row.lv}
                             </Typography>
                             <Box sx={{ mt: 0.5, display: 'flex', gap: 1.25, color: 'text.secondary', fontSize: 12 }}>

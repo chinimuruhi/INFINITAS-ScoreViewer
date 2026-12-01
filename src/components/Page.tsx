@@ -18,10 +18,14 @@ export const PageHeader: React.FC<{
 }> = ({ title, subtitle, actions, compact = true }) => (
   <Stack
     direction="row"
-    alignItems="center"
-    justifyContent="space-between"
     spacing={1.5}
-    sx={{ mb: compact ? 2 : 3, pb: 1.25, borderBottom: (theme) => `1px solid ${theme.palette.divider}` }}
+    sx={{
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      mb: compact ? 2 : 3,
+      pb: 1.25,
+      borderBottom: (theme) => `1px solid ${theme.palette.divider}`,
+    }}
   >
     <Box sx={{ minWidth: 0 }}>
       <Typography variant="h5" component="h1">{title}</Typography>

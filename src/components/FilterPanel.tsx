@@ -26,24 +26,23 @@ const FilterPanel = ({ filters, onChange }: Props) => {
 
   const handleApply = () => onChange(pendingFilters);
 
-  // 共通スタイル（スマホでのサイズ感）
+  // 共通スタイル（選択欄は PC・スマホとも small サイズ。ラベル位置は MUI の標準に任せる）
   const selectBaseSx = {
-    '& .MuiSelect-select': {
-      fontSize: isXs ? 13 : 14,
-      py: isXs ? 1 : 1.25, // 内側の縦パディングを少しだけ詰める
-    },
+    '& .MuiSelect-select': { fontSize: isXs ? 13 : 14 },
   } as const;
 
   const menuProps = {
-    PaperProps: {
-      sx: {
-        maxHeight: isXs ? 280 : 360,
-        '& .MuiMenuItem-root': {
-          fontSize: isXs ? 13 : 14,
-          minHeight: 'unset',
-          py: 0.75,
+    slotProps: {
+      paper: {
+        sx: {
+          maxHeight: isXs ? 280 : 360,
+          '& .MuiMenuItem-root': {
+            fontSize: isXs ? 13 : 14,
+            minHeight: 'unset',
+            py: 0.75,
+          },
+          '& .MuiCheckbox-root': { p: isXs ? 0.5 : 0.75 },
         },
-        '& .MuiCheckbox-root': { p: isXs ? 0.5 : 0.75 },
       },
     },
   };
@@ -66,51 +65,55 @@ const FilterPanel = ({ filters, onChange }: Props) => {
       <Collapse in={open}>
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: 'repeat(3, 1fr)' }, gap: 2, pt: 1, mb: 2 }}>
         {/* クリアランプ */}
-        <FormControl fullWidth size={isXs ? 'small' : 'medium'}>
-          <InputLabel sx={{ fontSize: isXs ? 12 : 14 }}>クリアランプ</InputLabel>
+        <FormControl fullWidth size="small">
+          <InputLabel id="filter-cleartype-label">クリアランプ</InputLabel>
           <Select
+            labelId="filter-cleartype-label"
+            label="クリアランプ"
             multiple
             value={pendingFilters?.cleartype || []}
             onChange={(e) => setPendingFilters({ ...pendingFilters, cleartype: e.target.value as number[] })}
             renderValue={(selected) => (selected as number[]).map((v) => simpleClearName[v]).join(', ')}
-            size={isXs ? 'small' : 'medium'}
             MenuProps={menuProps}
             sx={selectBaseSx}
           >
             {simpleClearName.map((label, index) => (
               <MenuItem key={index} value={index}>
                 <Checkbox checked={pendingFilters?.cleartype?.includes(index) || false} />
-                <ListItemText primaryTypographyProps={{ fontSize: isXs ? 13 : 14 }} primary={label} />
+                <ListItemText slotProps={{ primary: { sx: { fontSize: isXs ? 13 : 14 } } }} primary={label} />
               </MenuItem>
             ))}
           </Select>
         </FormControl>
 
         {/* 譜面難易度  */}
-        <FormControl fullWidth size={isXs ? 'small' : 'medium'}>
-          <InputLabel sx={{ fontSize: isXs ? 12 : 14 }}>譜面難易度</InputLabel>
+        <FormControl fullWidth size="small">
+          <InputLabel id="filter-difficulty-label">譜面難易度</InputLabel>
           <Select
+            labelId="filter-difficulty-label"
+            label="譜面難易度"
             multiple
             value={pendingFilters?.difficultyPattern || []}
             onChange={(e) => setPendingFilters({ ...pendingFilters, difficultyPattern: e.target.value as number[] })}
             renderValue={(selected) => (selected as number[]).map((v) => difficultyDetailKeys[v]).join(', ')}
-            size={isXs ? 'small' : 'medium'}
             MenuProps={menuProps}
             sx={selectBaseSx}
           >
             {difficultyDetailKeys.map((label, index) => (
               <MenuItem key={index} value={index}>
                 <Checkbox checked={pendingFilters?.difficultyPattern?.includes(index) || false} />
-                <ListItemText primaryTypographyProps={{ fontSize: isXs ? 13 : 14 }} primary={label} />
+                <ListItemText slotProps={{ primary: { sx: { fontSize: isXs ? 13 : 14 } } }} primary={label} />
               </MenuItem>
             ))}
           </Select>
         </FormControl>
 
         {/* 解禁状況 */}
-        <FormControl fullWidth size={isXs ? 'small' : 'medium'}>
-          <InputLabel sx={{ fontSize: isXs ? 12 : 14 }}>INFINITAS解禁状況（Reflux）</InputLabel>
+        <FormControl fullWidth size="small">
+          <InputLabel id="filter-unlocked-label">INFINITAS解禁状況（Reflux）</InputLabel>
           <Select
+            labelId="filter-unlocked-label"
+            label="INFINITAS解禁状況（Reflux）"
             value={pendingFilters?.unlocked ?? ''}
             onChange={(e) =>
               setPendingFilters({
@@ -118,7 +121,6 @@ const FilterPanel = ({ filters, onChange }: Props) => {
                 unlocked: e.target.value === '' ? undefined : e.target.value === 'true',
               })
             }
-            size={isXs ? 'small' : 'medium'}
             MenuProps={menuProps}
             sx={selectBaseSx}
           >
@@ -129,9 +131,11 @@ const FilterPanel = ({ filters, onChange }: Props) => {
         </FormControl>
 
         {/* 収録状況 */}
-        <FormControl fullWidth size={isXs ? 'small' : 'medium'}>
-          <InputLabel sx={{ fontSize: isXs ? 12 : 14 }}>AC/INFINITAS収録状況</InputLabel>
+        <FormControl fullWidth size="small">
+          <InputLabel id="filter-release-label">AC/INFINITAS収録状況</InputLabel>
           <Select
+            labelId="filter-release-label"
+            label="AC/INFINITAS収録状況"
             value={pendingFilters?.releaseType || ''}
             onChange={(e) =>
               setPendingFilters({
@@ -139,7 +143,6 @@ const FilterPanel = ({ filters, onChange }: Props) => {
                 releaseType: (e.target.value as typeof filters.releaseType) || undefined,
               })
             }
-            size={isXs ? 'small' : 'medium'}
             MenuProps={menuProps}
             sx={selectBaseSx}
           >
@@ -152,63 +155,66 @@ const FilterPanel = ({ filters, onChange }: Props) => {
         </FormControl>
 
         {/* バージョン */}
-        <FormControl fullWidth size={isXs ? 'small' : 'medium'}>
-          <InputLabel sx={{ fontSize: isXs ? 12 : 14 }}>バージョン</InputLabel>
+        <FormControl fullWidth size="small">
+          <InputLabel id="filter-version-label">バージョン</InputLabel>
           <Select
+            labelId="filter-version-label"
+            label="バージョン"
             multiple
             value={pendingFilters?.version || []}
             onChange={(e) => setPendingFilters({ ...pendingFilters, version: e.target.value as number[] })}
             renderValue={(selected) => (selected as number[]).map((v) => versionLabels[v] || v).join(', ')}
-            size={isXs ? 'small' : 'medium'}
             MenuProps={menuProps}
             sx={selectBaseSx}
           >
             {Object.keys(versionLabels).sort((a, b) => parseInt(a) - parseInt(b)).map((key) => (
               <MenuItem key={key} value={parseInt(key, 10)}>
                 <Checkbox checked={pendingFilters?.version?.includes(parseInt(key, 10)) || false} />
-                <ListItemText primaryTypographyProps={{ fontSize: isXs ? 13 : 14 }} primary={versionLabels[parseInt(key, 10)]} />
+                <ListItemText slotProps={{ primary: { sx: { fontSize: isXs ? 13 : 14 } } }} primary={versionLabels[parseInt(key, 10)]} />
               </MenuItem>
             ))}
           </Select>
         </FormControl>
 
         {/* 楽曲パック */}
-        <FormControl fullWidth size={isXs ? 'small' : 'medium'}>
-          <InputLabel sx={{ fontSize: isXs ? 12 : 14 }}>楽曲パック</InputLabel>
+        <FormControl fullWidth size="small">
+          <InputLabel id="filter-label-label">楽曲パック</InputLabel>
           <Select
+            labelId="filter-label-label"
+            label="楽曲パック"
             multiple
             value={pendingFilters?.label || []}
             onChange={(e) => setPendingFilters({ ...pendingFilters, label: e.target.value as number[] })}
             renderValue={(selected) => (selected as number[]).map((v) => labelMap[v] || v).join(', ')}
-            size={isXs ? 'small' : 'medium'}
             MenuProps={menuProps}
             sx={selectBaseSx}
           >
             {Object.keys(labelMap).sort((a, b) => parseInt(a) - parseInt(b)).map((key) => (
               <MenuItem key={key} value={parseInt(key, 10)}>
                 <Checkbox checked={pendingFilters?.label?.includes(parseInt(key, 10)) || false} />
-                <ListItemText primaryTypographyProps={{ fontSize: isXs ? 13 : 14 }} primary={labelMap[parseInt(key, 10)]} />
+                <ListItemText slotProps={{ primary: { sx: { fontSize: isXs ? 13 : 14 } } }} primary={labelMap[parseInt(key, 10)]} />
               </MenuItem>
             ))}
           </Select>
         </FormControl>
 
         {/* 譜面カテゴリー */}
-        <FormControl fullWidth size={isXs ? 'small' : 'medium'}>
-          <InputLabel sx={{ fontSize: isXs ? 12 : 14 }}>譜面カテゴリー</InputLabel>
+        <FormControl fullWidth size="small">
+          <InputLabel id="filter-category-label">譜面カテゴリー</InputLabel>
           <Select
+            labelId="filter-category-label"
+            label="譜面カテゴリー"
             multiple
             value={pendingFilters?.category || []}
             onChange={(e) => setPendingFilters({ ...pendingFilters, category: e.target.value as number[] })}
             renderValue={(selected) => (selected as number[]).map((v) => categoryLabels[v] ?? v).join(', ')}
-            size={isXs ? 'small' : 'medium'}
             MenuProps={menuProps}
             sx={selectBaseSx}
           >
             {categoryLabels.map((label, index) => (
               <MenuItem key={index} value={index}>
                 <Checkbox checked={pendingFilters?.category?.includes(index) || false} />
-                <ListItemText primaryTypographyProps={{ fontSize: isXs ? 13 : 14 }} primary={label} />
+                <ListItemText slotProps={{ primary: { sx: { fontSize: isXs ? 13 : 14 } } }} primary={label} />
               </MenuItem>
             ))}
           </Select>
@@ -216,7 +222,7 @@ const FilterPanel = ({ filters, onChange }: Props) => {
 
         </Box>
 
-        <Box textAlign="right">
+        <Box sx={{ textAlign: 'right' }}>
           <Button
             variant="contained"
             size={isXs ? 'small' : 'medium'}

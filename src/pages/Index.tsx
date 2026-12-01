@@ -8,7 +8,7 @@ import {
   Stack,
 } from '@mui/material';
 import LaunchRoundedIcon from '@mui/icons-material/LaunchRounded';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 
 const updates: { date: string; text: string }[] = [
   { date: '2026/12/1', text: 'INFINITASの公式CSVに対応' },
@@ -37,7 +37,7 @@ const Index: React.FC = () => {
           INFINITASや手動入力のデータも、ACと同じ指標で。
         </Typography>
 
-        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 3 }} alignItems={{ xs: 'stretch', sm: 'center' }}>
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ alignItems: { xs: 'stretch', sm: 'center' }, mt: 3 }}>
           <Button component={RouterLink} to="/register" size="large" variant="contained" color="secondary">
             利用する（CSV読み込みへ）
           </Button>

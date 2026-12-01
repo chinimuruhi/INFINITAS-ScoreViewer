@@ -138,11 +138,11 @@ const CpiPage = () => {
                     return (
                       <SongCard key={key} songId={song.id} difficultyIndex={difficultyKey.indexOf(song.difficulty)} title={title} backgroundColor={clearColorMap[lamp] ?? '#FFFFFF'}>
                         {cpiValue !== -2 && (
-                          <Typography variant="caption" display="block" sx={metaTextSx}>
+                          <Typography variant="caption" sx={{ display: 'block', ...metaTextSx }}>
                             CPI: {cpiValue === -1 ? 'Infinity' : cpiValue}
                           </Typography>
                         )}
-                        <Typography variant="caption" display="block" sx={metaTextSx}>
+                        <Typography variant="caption" sx={{ display: 'block', ...metaTextSx }}>
                           MISS: {missData[key] == null || missData[key] === defaultMisscount ? '-' : missData[key]}
                         </Typography>
                       </SongCard>

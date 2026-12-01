@@ -4,7 +4,7 @@ import {
   TableHead, TableRow, FormControl, InputLabel, Select, MenuItem, SelectChangeEvent,
   Box, Backdrop, CircularProgress, Button
 } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { Page, PageHeader } from '../components/Page';
@@ -274,7 +274,7 @@ const SongTablePage: React.FC = () => {
                     </TableRow>
                     <TableRow sx={{ display: { xs: 'table-row', sm: 'none' } }} hover onClick={() => handleSelectSong(s.id, String(s.diffIndex))} style={{ cursor: 'pointer' }}>
                       <TableCell colSpan={6} sx={{ py: 1.25 }}>
-                        <Typography variant="body2" fontWeight={700} noWrap>
+                        <Typography variant="body2" noWrap sx={{ fontWeight: 700 }}>
                           {s.title} [{s.difficulty}] {acInfDiffMap[Number(s.id)] ? '(INFINITAS)' : ''}
                         </Typography>
                         <Box sx={{ mt: 0.5, display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'center', color: 'text.secondary', fontSize: 10 }}>

@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Container, Typography, TextField, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, FormControl, InputLabel, Select, MenuItem, SelectChangeEvent, Box, Button, Dialog, DialogActions, DialogContent, DialogTitle } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { ungzip } from 'pako';
 import { useAppContext } from '../../context/AppContext';
 import { generateSearchText } from '../../utils/titleUtils';
@@ -26,7 +26,7 @@ const EditSongSelectPage = () => {
 
         const chartRes = await fetch('https://chinimuruhi.github.io/IIDX-Data-Table/textage/chart-info.json.gz');
         const chartBuffer = await chartRes.arrayBuffer();
-        const chartJson = JSON.parse(ungzip(new Uint8Array(chartBuffer), { to: 'string' }));
+        const chartJson = JSON.parse(new TextDecoder().decode(ungzip(new Uint8Array(chartBuffer))));
 
         const songList = [];
 

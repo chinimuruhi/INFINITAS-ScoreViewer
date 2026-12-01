@@ -1,6 +1,6 @@
 import { Box, Grid, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { getTitleFontSize } from '../utils/uiUtils';
 import { tileTone } from '../utils/colorUtils';
 
@@ -17,7 +17,7 @@ const SongCard = ({ songId, difficultyIndex, title, backgroundColor, children }:
   const theme = useTheme();
   const tone = tileTone(backgroundColor, theme);
   return (
-    <Grid item xs={1} sm={4} md={2} sx={{ minWidth: 0 }}>
+    <Grid size={{ xs: 1, sm: 4, md: 2 }} sx={{ minWidth: 0 }}>
       <Box
         onClick={() => navigate(`/edit/${songId}/${difficultyIndex}`)}
         sx={{
@@ -35,8 +35,7 @@ const SongCard = ({ songId, difficultyIndex, title, backgroundColor, children }:
       >
         <Typography
           variant="body2"
-          fontWeight={700}
-          sx={{ fontSize: getTitleFontSize(title), whiteSpace: 'normal', overflowWrap: 'anywhere', wordBreak: 'break-word', lineHeight: 1.35 }}
+          sx={{ fontWeight: 700, fontSize: getTitleFontSize(title), whiteSpace: 'normal', overflowWrap: 'anywhere', wordBreak: 'break-word', lineHeight: 1.35 }}
         >
           {title}
         </Typography>

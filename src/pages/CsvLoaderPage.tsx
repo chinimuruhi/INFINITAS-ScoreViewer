@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink } from 'react-router';
 import {
   Container, Typography, Button, Box, FormControl, InputLabel, Select, MenuItem,
   SelectChangeEvent, Alert, Dialog, DialogTitle, DialogContent, DialogActions, TextField
 } from '@mui/material';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { parseOfficialCsv, parseRefluxTsv, parseIDCCsv, parseInbCsv, mergeWithCSVEntries } from '../utils/scoreDataUtils';
 import { getCurrentFormattedDate } from '../utils/dateUtils';
 import { useAppContext } from '../context/AppContext';
@@ -155,7 +155,7 @@ const CsvLoaderPage = () => {
                 label="DJ Name"
                 value={djName}
                 onChange={(e) => setDjName(e.target.value)}
-                inputProps={{ maxLength: 20 }}
+                slotProps={{ htmlInput: { maxLength: 20 } }}
                 fullWidth
                 sx={{ mb: 2 }}
               />

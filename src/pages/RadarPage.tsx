@@ -13,7 +13,7 @@ import { chartCategories } from '../constants/chartInfoConstrains';
 import { difficultyKey } from '../constants/difficultyConstrains';
 import SectionCard from '../components/SectionCard';
 import { Page, PageHeader } from '../components/Page';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 
 const RadarPage = () => {
   const { mode } = useMode();
@@ -125,7 +125,7 @@ const RadarPage = () => {
               <RadarChart cx="50%" cy="50%" outerRadius="80%" data={radarData}>
                 <PolarGrid gridType="circle" stroke={theme.palette.divider} />
                 <Tooltip
-                  formatter={(value: number) => Number(value).toFixed(2)}
+                  formatter={(value) => Number(value).toFixed(2)}
                   contentStyle={{ background: theme.palette.background.paper, border: `1px solid ${theme.palette.divider}`, borderRadius: 0, color: theme.palette.text.primary }}
                   itemStyle={{ color: theme.palette.text.primary }}
                 />
@@ -174,7 +174,7 @@ const RadarPage = () => {
                           </TableRow>
                           <TableRow hover sx={{ display: { xs: 'table-row', sm: 'none' }, cursor: 'pointer' }} onClick={() => navigate(`/edit/${s.id}/${difficultyKey.indexOf(s.difficulty)}`)}>
                             <TableCell colSpan={4} sx={{ py: 1.25 }}>
-                              <Typography variant="body2" fontWeight={700} noWrap>
+                              <Typography variant="body2" noWrap sx={{ fontWeight: 700 }}>
                                 {titleMap[s.id] || s.id} [{s.diff}]
                               </Typography>
                               <Box sx={{ mt: 0.5, display: 'flex', flexWrap: 'wrap', columnGap: 1.5, rowGap: 0.5, color: 'text.secondary', fontSize: 12 }}>

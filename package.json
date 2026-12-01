@@ -2,6 +2,10 @@
   "name": "score-tool-app",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0"
+  },
   "scripts": {
     "dev": "vite",
     "prod": "vite --mode production",
@@ -10,27 +14,25 @@
     "preview": "vite build --mode production && vite preview --base /INFINITAS-ScoreViewer/ --port 3000 --strictPort"
   },
   "dependencies": {
-    "@emotion/react": "^11.11.1",
-    "@emotion/styled": "^11.11.0",
-    "@mui/icons-material": "^5.17.1",
-    "@mui/material": "^5.15.15",
-    "pako": "^2.1.0",
-    "papaparse": "^5.5.3",
-    "react": "^18.2.0",
-    "react-dom": "^18.3.1",
-    "react-helmet-async": "^2.0.5",
-    "react-router-dom": "^6.22.3",
-    "recharts": "^2.15.3"
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "pako": "^3.0.3",
+    "papaparse": "^5.7.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.3",
+    "recharts": "^3.11.3"
   },
   "devDependencies": {
-    "@types/node": "^24.2.1",
-    "@types/pako": "^2.0.3",
-    "@types/papaparse": "^5.3.16",
-    "@types/react": "^18.2.21",
-    "@types/react-dom": "^18.2.7",
-    "@vitejs/plugin-react": "^4.2.1",
-    "typescript": "^5.3.3",
-    "vite": "^6.4.1",
-    "vite-plugin-sitemap": "^0.8.2"
+    "@types/node": "^26.6.11",
+    "@types/papaparse": "^5.5.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-sitemap": "^0.11.0"
   }
 }

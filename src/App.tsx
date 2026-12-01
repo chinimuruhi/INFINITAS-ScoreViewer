@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, useNavigate, useLocation } from 'react-router';
 import {
   Container, AppBar, Toolbar, Typography, IconButton,
   Drawer, List, ListItemButton, ListItemText, ListItemIcon, ToggleButton,
@@ -155,7 +155,7 @@ const AppShell: React.FC = () => {
                   </ListItemIcon>
                   <ListItemText
                     primary={item.text}
-                    primaryTypographyProps={{ fontSize: 14, fontWeight: selected ? 700 : 400 }}
+                    slotProps={{ primary: { sx: { fontSize: 14, fontWeight: selected ? 700 : 400 } } }}
                   />
                 </ListItemButton>
               );

@@ -1,7 +1,7 @@
 // EditDataPage.tsx
 import React, { useState, useEffect } from 'react';
 import { Container, Typography, TextField, Button, Box, FormControl, InputLabel, Select, MenuItem, FormControlLabel, Checkbox, Alert, Snackbar } from '@mui/material';
-import { useParams } from 'react-router-dom';
+import { useParams } from 'react-router';
 import { getCurrentFormattedDate, convertDateToTimeString, getCurrentFormattedTime } from '../../utils/dateUtils';
 import { mergeWithJSONData } from '../../utils/scoreDataUtils';
 import { useAppContext } from '../../context/AppContext';
@@ -193,7 +193,7 @@ const EditDataPage = () => {
                 <Note warning>ランプ、スコア、BPが良くなっていない場合も更新します。更新差分は削除されます。</Note>
               )}
 
-              <Box mt={2}>
+              <Box sx={{ mt: 2 }}>
                 <Button variant="contained" onClick={handleSave}>
                   保存
                 </Button>

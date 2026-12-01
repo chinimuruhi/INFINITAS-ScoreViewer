@@ -111,7 +111,7 @@ const Sp12TablePage = () => {
                   const title = `${titleMap[song.id] || song.id} [${song.difficulty}]`;
                   return (
                     <SongCard key={key} songId={song.id} difficultyIndex={difficultyKey.indexOf(song.difficulty)} title={title} backgroundColor={clearColorMap[lamp]}>
-                      <Typography variant="caption" display="block">
+                      <Typography variant="caption" sx={{ display: 'block' }}>
                         MISS: {missData[key] == null || missData[key] === defaultMisscount ? '-' : missData[key]}
                       </Typography>
                     </SongCard>

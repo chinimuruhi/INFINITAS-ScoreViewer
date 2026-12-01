@@ -540,12 +540,12 @@ const SettingsPage: React.FC = () => {
 
           <Box component="section" sx={sectionSx}>
             <Typography variant="h6" gutterBottom>DJ Name</Typography>
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems={{ xs: 'stretch', sm: 'center' }}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ alignItems: { xs: 'stretch', sm: 'center' } }}>
               <TextField
                 label="DJ Name"
                 value={djName}
                 onChange={(e) => setDjName(e.target.value)}
-                inputProps={{ maxLength: 20 }}
+                slotProps={{ htmlInput: { maxLength: 20 } }}
                 sx={{ flex: 1 }}
               />
               <Button variant="contained" onClick={handleSaveDjName}>保存</Button>
@@ -554,7 +554,7 @@ const SettingsPage: React.FC = () => {
 
           <Box component="section" sx={sectionSx}>
             <Typography variant="h6" gutterBottom>BPI定義ファイル</Typography>
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} alignItems={{ xs: 'stretch', sm: 'center' }}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ alignItems: { xs: 'stretch', sm: 'center' } }}>
               <FormControl sx={{ flex: 1 }}>
                 <InputLabel id="bpi-version-select-label">バージョン</InputLabel>
                 <Select

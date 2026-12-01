@@ -27,13 +27,16 @@ export default defineConfig(({ mode, isSsrBuild }) => {
     build: {
       outDir: 'dist',
       target: 'esnext',
-      rollupOptions: {
+      rolldownOptions: {
         output: {
-          manualChunks: isSsrBuild ? undefined : {
-            'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-            'vendor-mui': ['@mui/material', '@mui/icons-material', '@emotion/react', '@emotion/styled'],
-            'vendor-recharts': ['recharts'],
-            'vendor-pako': ['pako'],
+          // ライブラリごとにチャンクを分けてキャッシュを効かせる
+          codeSplitting: isSsrBuild ? undefined : {
+            groups: [
+              { name: 'vendor-react', test: /node_modules[\\/](react|react-dom|react-router|scheduler)[\\/]/ },
+              { name: 'vendor-mui', test: /node_modules[\\/](@mui|@emotion)[\\/]/ },
+              { name: 'vendor-recharts', test: /node_modules[\\/](recharts|d3-[^\\/]+|victory-vendor)[\\/]/ },
+              { name: 'vendor-pako', test: /node_modules[\\/]pako[\\/]/ },
+            ],
           },
         },
       },

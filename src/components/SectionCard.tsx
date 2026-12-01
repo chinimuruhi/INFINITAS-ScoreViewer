@@ -12,7 +12,7 @@ const SectionCard: React.FC<{
 }> = ({ title, subheader, action, dense, sx, children }) => (
   <Box component="section" sx={{ pb: dense ? 2 : 3, ...sx }}>
     {(title || action || subheader) && (
-      <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1.5 }}>
+      <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 1.5 }}>
         <Box>
           {title && <Typography variant="h6">{title}</Typography>}
           {subheader && <Typography variant="body2" color="text.secondary">{subheader}</Typography>}

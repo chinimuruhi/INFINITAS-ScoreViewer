@@ -119,10 +119,10 @@ const DpTablePage = () => {
                   const title = `${titleMap[song.id] || song.id} [${song.difficulty}]`;
                   return (
                     <SongCard key={key} songId={song.id} difficultyIndex={diffIndex} title={title} backgroundColor={clearColorMap[lamp]}>
-                      <Typography variant="caption" display="block">
+                      <Typography variant="caption" sx={{ display: 'block' }}>
                         難易度: {officialLevel != null && officialLevel > 0 ? `☆${officialLevel} (${song.value.toFixed(1)})` : `(${song.value.toFixed(1)})`}
                       </Typography>
-                      <Typography variant="caption" display="block">
+                      <Typography variant="caption" sx={{ display: 'block' }}>
                         MISS: {missData[key] == null || missData[key] === defaultMisscount ? '-' : missData[key]}
                       </Typography>
                     </SongCard>

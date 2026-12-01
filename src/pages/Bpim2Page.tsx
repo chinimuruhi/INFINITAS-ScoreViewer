@@ -21,7 +21,7 @@ import { isMatchSong } from '../utils/filterUtils';
 import { getTitleFontSize } from '../utils/uiUtils';
 import { bpiGapColor, scoreColorMap } from '../constants/colorConstrains';
 import { Page, PageHeader } from '../components/Page';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import SectionCard from '../components/SectionCard';
 import { Note } from '../components/Notes';
 import AchieveBars from '../components/AchieveBars';
@@ -211,12 +211,12 @@ const Bpim2Page = () => {
                     border: song.score === 0 ? `1px solid ${theme.palette.divider}` : `3px solid ${bpiGapColor(song.gap, false)}`,
                   };
                   return (
-                    <Grid item xs={1} sm={6} md={4} key={key} sx={{ minWidth: 0 }}>
+                    <Grid size={{ xs: 1, sm: 6, md: 4 }} key={key} sx={{ minWidth: 0 }}>
                       <Box sx={boxSx} onClick={() => navigate(`/edit/${song.id}/${difficultyKey.indexOf(song.difficulty)}`)}>
                         <Typography
                           variant="body2"
-                          fontWeight="bold"
                           sx={{
+                            fontWeight: 'bold',
                             fontSize: getTitleFontSize(displayTitle, true),
                             whiteSpace: 'normal',
                             overflowWrap: 'anywhere',
@@ -226,7 +226,7 @@ const Bpim2Page = () => {
                         >
                           {displayTitle}
                         </Typography>
-                        <Typography variant="body2" fontWeight="bold" sx={{ fontSize: { xs: 9, sm: 13, md: 14 } }}>
+                        <Typography variant="body2" sx={{ fontWeight: 'bold', fontSize: { xs: 9, sm: 13, md: 14 } }}>
                           難{song[gradeType].toFixed(2)}
                         </Typography>
                         <Typography sx={{ display: { xs: 'none', sm: 'block' }, fontSize: { sm: 13, md: 14 }, lineHeight: 1.3 }}>

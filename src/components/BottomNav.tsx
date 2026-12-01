@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router';
 import {
   Box, ButtonBase, Drawer, List, ListItemButton, ListItemIcon, ListItemText, Typography,
 } from '@mui/material';
@@ -93,13 +93,15 @@ const BottomNav: React.FC<{ items: NavItem[] }> = ({ items }) => {
         anchor="bottom"
         open={sheet !== null}
         onClose={() => setSheet(null)}
-        PaperProps={{
-          sx: {
-            bottom: `calc(${bottomNavHeight}px + env(safe-area-inset-bottom))`,
-            maxHeight: '70vh',
-            borderRight: 0,
-            borderTop: (theme) => `1px solid ${theme.palette.divider}`,
-            borderBottom: (theme) => `1px solid ${theme.palette.divider}`,
+        slotProps={{
+          paper: {
+            sx: {
+              bottom: `calc(${bottomNavHeight}px + env(safe-area-inset-bottom))`,
+              maxHeight: '70vh',
+              borderRight: 0,
+              borderTop: (theme) => `1px solid ${theme.palette.divider}`,
+              borderBottom: (theme) => `1px solid ${theme.palette.divider}`,
+            },
           },
         }}
       >
@@ -120,7 +122,7 @@ const BottomNav: React.FC<{ items: NavItem[] }> = ({ items }) => {
                 }}
               >
                 <ListItemIcon sx={{ minWidth: 36, color: 'text.secondary' }}>{item.icon}</ListItemIcon>
-                <ListItemText primary={item.text} primaryTypographyProps={{ fontSize: 15, fontWeight: selected ? 700 : 400 }} />
+                <ListItemText primary={item.text} slotProps={{ primary: { sx: { fontSize: 15, fontWeight: selected ? 700 : 400 } } }} />
               </ListItemButton>
             );
           })}

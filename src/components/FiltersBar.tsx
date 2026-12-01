@@ -14,8 +14,8 @@ const FiltersBar: React.FC<{
       mb: 1.5,
     }}
   >
-    <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.25} alignItems={{ xs: 'stretch', md: 'center' }} justifyContent="space-between">
-      <Stack direction="row" spacing={1.25} useFlexGap flexWrap="wrap">{left}</Stack>
+    <Stack direction={{ xs: 'column', md: 'row' }} spacing={1.25} sx={{ alignItems: { xs: 'stretch', md: 'center' }, justifyContent: 'space-between' }}>
+      <Stack direction="row" spacing={1.25} useFlexGap sx={{ flexWrap: 'wrap' }}>{left}</Stack>
       <Stack direction="row" spacing={1.25}>{right}</Stack>
     </Stack>
   </Box>

@@ -1,69 +1,58 @@
-import React from 'react';
 import { renderToString } from 'react-dom/server';
 import IndexPrerender from './pages/IndexPrerender';
 
-import helmetPkg from 'react-helmet-async';
-const { Helmet, HelmetProvider } = helmetPkg as any;
+// トップページのプリレンダー（scripts/inject-prerender.mjs から呼ばれる）
+//   html  : #root に入れる本文
+//   head  : <head> に入れる title / meta / link
+//   jsonld: <head> に入れる構造化データ
+// メタ情報は固定なので、React を通さず文字列で組み立てる
+// （React 19 では <title> などが React 側で扱われ、ライブラリ経由では取り出せないため）
 
-const HeadMeta: React.FC = () => (
-  <Helmet>
-    <title>INFINITAS Score Viewer | IIDXスコア可視化ツール</title>
-    <meta name="description" content="beatmania IIDXのスコア・ランプを可視化。INFINITASデータや手動入力のデータも、ACと同様の指標を使用可能に" />
-    <meta name="robots" content="index,follow" />
-    <link rel="canonical" href="https://chinimuruhi.github.io/INFINITAS-ScoreViewer/" />
+const SITE_URL = 'https://chinimuruhi.github.io/INFINITAS-ScoreViewer/';
+const SITE_NAME = 'INFINITAS Score Viewer';
+const DESCRIPTION = 'beatmania IIDXのスコア・ランプを可視化。INFINITASデータや手動入力のデータも、ACと同様の指標を使用可能に';
 
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="INFINITAS Score Viewer" />
-    <meta property="og:locale" content="ja_JP" />
-    <meta property="og:title" content="INFINITAS Score Viewer" />
-    <meta property="og:description" content="beatmania IIDXのスコア・ランプを可視化。INFINITASデータや手動入力のデータも、ACと同様の指標を使用可能に" />
-    <meta property="og:url" content="https://chinimuruhi.github.io/INFINITAS-ScoreViewer/" />
-    
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="INFINITAS Score Viewer" />
-    <meta
-      name="twitter:description"
-      content="beatmania IIDXのスコア・ランプを可視化。INFINITASデータや手動入力のデータも、ACと同様の指標を使用可能に。"
-    />
-  </Helmet>
-);
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const JsonLd: React.FC = () => (
-  <script
-    type="application/ld+json"
-    dangerouslySetInnerHTML={{
-      __html: JSON.stringify({
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        name: "INFINITAS Score Viewer",
-        applicationCategory: "WebApplication",
-        operatingSystem: "Web",
-        inLanguage: "ja",
-        url: "https://chinimuruhi.github.io/INFINITAS-ScoreViewer/",
-        description: "beatmania IIDXのスコア・ランプを可視化。INFINITASデータや手動入力のデータも、ACと同様の指標を使用可能に",
-        author: { "@type": "Person", name: "chinimuruhi" }
-      })
-    }}
-  />
-);
+const tag = (name: string, attrs: Record<string, string>) =>
+  `<${name} ${Object.entries(attrs).map(([k, v]) => `${k}="${escapeHtml(v)}"`).join(' ')} />`;
+
+const headTags = [
+  `<title>${escapeHtml(`${SITE_NAME} | IIDXスコア可視化ツール`)}</title>`,
+  tag('meta', { name: 'description', content: DESCRIPTION }),
+  tag('meta', { name: 'robots', content: 'index,follow' }),
+  tag('link', { rel: 'canonical', href: SITE_URL }),
+
+  tag('meta', { property: 'og:type', content: 'website' }),
+  tag('meta', { property: 'og:site_name', content: SITE_NAME }),
+  tag('meta', { property: 'og:locale', content: 'ja_JP' }),
+  tag('meta', { property: 'og:title', content: SITE_NAME }),
+  tag('meta', { property: 'og:description', content: DESCRIPTION }),
+  tag('meta', { property: 'og:url', content: SITE_URL }),
+
+  tag('meta', { name: 'twitter:card', content: 'summary_large_image' }),
+  tag('meta', { name: 'twitter:title', content: SITE_NAME }),
+  tag('meta', { name: 'twitter:description', content: `${DESCRIPTION}。` }),
+];
+
+const jsonLdData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: SITE_NAME,
+  applicationCategory: 'WebApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'ja',
+  url: SITE_URL,
+  description: DESCRIPTION,
+  author: { '@type': 'Person', name: 'chinimuruhi' },
+};
 
 export async function render() {
-  const helmetContext: any = {};
-  const app = (
-    <HelmetProvider context={helmetContext}>
-      <HeadMeta />
-      <IndexPrerender />
-      <JsonLd />
-    </HelmetProvider>
-  );
-
-  const html = renderToString(app);
-  const { helmet } = helmetContext;
-  const head =
-    (helmet?.title?.toString?.() ?? '') +
-    (helmet?.meta?.toString?.() ?? '') +
-    (helmet?.link?.toString?.() ?? '');
-  const jsonld = renderToString(<JsonLd />);
+  const html = renderToString(<IndexPrerender />);
+  const head = headTags.join('\n  ');
+  // </script> で途切れないよう < をエスケープする
+  const jsonld = `<script type="application/ld+json">${JSON.stringify(jsonLdData).replace(/</g, '\\u003c')}</script>`;
 
   return { html, head, jsonld };
 }

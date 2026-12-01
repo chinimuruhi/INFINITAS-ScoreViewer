@@ -92,7 +92,7 @@ export const compressDiffData = (data: any) => {
 export const decompressDiffData = (encodedData: string) => {
   const decodedString = base64UrlDecode(encodedData);
   const compressedData = new Uint8Array(decodedString.split('').map(char => char.charCodeAt(0)));
-  const decompressedData = ungzip(compressedData, { to: 'string' });
+  const decompressedData = new TextDecoder().decode(ungzip(compressedData));
   const data = JSON.parse(decompressedData);
   return restoreOriginalKeys(data);
 };
